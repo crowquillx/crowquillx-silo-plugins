@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "dev.crowquillx.anilist-sync",
-        "version": "0.10.0",
+        "version": "0.10.1",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -90,7 +90,7 @@
                     {
                       "key": "api_key",
                       "label": "Silo API key",
-                      "description": "An API key for the Silo account that owns this profile. Stored with this connection.",
+                      "description": "An API key of the Silo administrator account that owns this profile. Stored with this connection.",
                       "control": 3,
                       "required": true,
                       "secret": true
@@ -98,7 +98,7 @@
                     {
                       "key": "profile_id",
                       "label": "Silo profile ID",
-                      "description": "The ID of the profile you are connecting. Copy its id from GET /api/v1/profiles.",
+                      "description": "The ID of the profile you are connecting. Copy its id from GET /api/v2/profiles.",
                       "control": 1,
                       "required": true
                     }
@@ -234,18 +234,19 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-anilist-sync",
+      "bundle_url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.1/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.0/plugin-linux-amd64",
-          "checksum": "7d5a96e43f29e45a08679c6ecbe241a32151c1f68666011921eb8dd8b53c48d7"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.1/plugin-linux-amd64",
+          "checksum": "7b0009b052eba9c386de3d657db97db1009db3a42b3d75f5a0c9dbdaa896a460"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.0/plugin-linux-arm64",
-          "checksum": "a69d2c68c5e61c22272d43f315f93cb423c5274a6e0813f1cbda646b131a4711"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.1/plugin-linux-arm64",
+          "checksum": "dfa74e6ce66b87d6a212bd6defbd2e2b8e27b1c3c6208ea6a092ecbd59f48593"
         },
         "darwin/arm64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.0/plugin-darwin-arm64",
-          "checksum": "a0947433a9b5b8f51fe1a26688b6717f245c656532728d9ebb7f1c3adaddf714"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.1/plugin-darwin-arm64",
+          "checksum": "4613ee0db1adcd9b56d2d08cff9311334d5ac595fcceeb62cd319ece301d7ab9"
         }
       }
     },
