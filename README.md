@@ -28,7 +28,7 @@ python3 -m unittest discover -s tests
 python3 scripts/update_catalog.py
 ```
 
-The output is `repository.json`. The catalog workflow also checks for plugin releases every 15 minutes.
+The output is `repository.json`. Each plugin's release workflow refreshes the catalog as soon as the release is published. A scheduled run also checks for releases, but GitHub runs it only every few hours.
 
 ## Acknowledgments
 
