@@ -108,6 +108,23 @@ class CatalogAggregationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "binary URL is outside"):
             validate_entry(entry, self.source)
 
+    def test_keeps_the_release_signature_bundle(self):
+        entry = copy.deepcopy(self.entry)
+        entry["bundle_url"] = "https://github.com/example/plugin-one/releases/download/v1.2.3/plugin.sigstore.json"
+        self.assertEqual(entry["bundle_url"], validate_entry(entry, self.source)["bundle_url"])
+
+    def test_rejects_a_bundle_from_another_release_or_repository(self):
+        for url in (
+            "https://github.com/example/plugin-one/releases/download/v1.2.2/plugin.sigstore.json",
+            "https://github.com/example/other/releases/download/v1.2.3/plugin.sigstore.json",
+            "https://example.com/plugin.sigstore.json",
+            None,
+        ):
+            entry = copy.deepcopy(self.entry)
+            entry["bundle_url"] = url
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "bundle URL"):
+                validate_entry(entry, self.source)
+
     def test_normalizes_runtime_form_enums_for_catalog_json(self):
         self.entry["manifest"]["global_config_schema"] = [{"admin_form": {"fields": [
             {"key": "token", "control": "ADMIN_FORM_CONTROL_PASSWORD", "secret": True},

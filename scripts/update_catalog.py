@@ -82,6 +82,12 @@ def validate_entry(entry: Any, source: dict[str, str]) -> dict[str, Any]:
             raise ValueError(f"binary URL is outside {source['repo_url']} for {platform}")
         if not isinstance(checksum, str) or not SHA256.fullmatch(checksum):
             raise ValueError(f"invalid binary checksum for {source['plugin_id']} {platform}")
+    # Silo checks a release's Sigstore bundle when the entry names one, and
+    # expects it to come from the tag of the catalog's version.
+    if "bundle_url" in entry:
+        expected = f"{release_prefix}v{version}/plugin.sigstore.json"
+        if entry["bundle_url"] != expected:
+            raise ValueError(f"bundle URL for {source['plugin_id']} must be {expected}")
     # Silo's repository reader uses encoding/json, whose protobuf enum fields
     # require numbers. Runtime manifests may use protojson's symbolic names.
     normalized = copy.deepcopy(entry)
