@@ -253,8 +253,8 @@
     {
       "manifest": {
         "plugin_id": "dev.crowquillx.theme-songs",
-        "version": "0.3.5",
-        "checksum": "a7d67ea3a2eaba9e5e00ba3321746471c1b7c6f9837df6638694643ecda95bd6",
+        "version": "0.3.6",
+        "checksum": "25e840c888c9b932f0833ae6876245bb33f4440cb8652155a44535875b8cd792",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -519,7 +519,7 @@
                   "key": "ffprobe",
                   "label": "ffprobe path",
                   "control": 1,
-                  "placeholder": "/usr/lib/jellyfin-ffmpeg/ffprobe, then PATH"
+                  "placeholder": "Silo FFmpeg or jellyfin-ffmpeg, then PATH"
                 },
                 {
                   "key": "destinations",
@@ -629,15 +629,15 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-theme-songs",
-      "bundle_url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.3.5/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.3.6/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.3.5/plugin-linux-amd64",
-          "checksum": "a7d67ea3a2eaba9e5e00ba3321746471c1b7c6f9837df6638694643ecda95bd6"
+          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.3.6/plugin-linux-amd64",
+          "checksum": "25e840c888c9b932f0833ae6876245bb33f4440cb8652155a44535875b8cd792"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.3.5/plugin-linux-arm64",
-          "checksum": "0fde50ba2802b1d7ebdb89bf271e087132eda1864f927aeecbd037bed6c1c57c"
+          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.3.6/plugin-linux-arm64",
+          "checksum": "9e8e0538c1675e446303ddbb0aaaa96bb97b253e8afe0b781e1f90fef1152ef0"
         }
       }
     },
