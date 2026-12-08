@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "dev.crowquillx.anilist-sync",
-        "version": "0.10.1",
+        "version": "0.11.0",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -159,8 +159,8 @@
           {
             "key": "provider",
             "title": "AniList provider settings",
-            "description": "Watched synchronization behavior.",
-            "json_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"sync_manual_watched\":{\"type\":\"boolean\",\"default\":false},\"playback_completion_percent\":{\"type\":\"number\",\"description\":\"Ignored. Silo decides when playback counts as finished. Kept so settings saved by earlier versions stay valid.\"},\"import_full_scan\":{\"type\":\"boolean\",\"default\":false},\"only_existing_entries\":{\"type\":\"boolean\",\"default\":false}}}",
+            "description": "Watched synchronization behavior and mapping data.",
+            "json_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"sync_manual_watched\":{\"type\":\"boolean\",\"default\":false},\"playback_completion_percent\":{\"type\":\"number\",\"description\":\"Ignored. Silo decides when playback counts as finished. Kept so settings saved by earlier versions stay valid.\"},\"import_full_scan\":{\"type\":\"boolean\",\"default\":false},\"only_existing_entries\":{\"type\":\"boolean\",\"default\":false},\"animap\":{\"type\":\"boolean\",\"default\":true},\"animap_url\":{\"type\":\"string\"}}}",
             "admin_form": {
               "fields": [
                 {
@@ -183,6 +183,19 @@
                   "description": "Skip exports for anime absent from the connected account's list, for every profile. Each profile can also turn this on for itself. Add titles to Plan to Watch before watching. Reduces unwanted additions from false matches; does not filter Silo libraries or watched-history imports.",
                   "control": 5,
                   "default_value": false
+                },
+                {
+                  "key": "animap",
+                  "label": "Use animap mappings first",
+                  "description": "Map AniDB episodes, TVDB episodes and TMDB movies to AniList with animap's weekly, validated mapping before AniBridge, Anime-Lists and ARM, which stay as fallbacks. The plugin checks for a new release at start-up and once a day, verifies its checksum and keeps the last good copy in its state directory. TMDB TV and IMDb IDs always map through AniBridge. Turn off to use only the fallbacks.",
+                  "control": 5,
+                  "default_value": true
+                },
+                {
+                  "key": "animap_url",
+                  "label": "animap download URL",
+                  "description": "Leave empty for animap's latest GitHub release. A mirror must serve animap.json with its .sha256 file at the same address plus .sha256.",
+                  "control": 1
                 }
               ],
               "submit_label": "Save AniList settings"
@@ -222,7 +235,7 @@
         "presentation": {
           "display_name": "AniList Sync",
           "summary": "Syncs anime watch progress and movie ratings with AniList through Silo's watch-provider pipeline.",
-          "description_markdown": "Uses Silo's host-owned watch-sync pipeline for encrypted per-profile credentials, durable playback completion delivery, optional manual watched marks, retries, imports, and rich episode identity. Episode exports prefer the daily AniBridge v3 dataset, with an Anime-Lists and ARM fallback. Watch-history imports reverse-map AniList progress through AniBridge. Movie ratings sync both ways. AniList progress is monotonic and ambiguous mappings are rejected rather than guessed. An administrator page lists connected accounts, unmapped titles and recent problems.",
+          "description_markdown": "Uses Silo's host-owned watch-sync pipeline for encrypted per-profile credentials, durable playback completion delivery, optional manual watched marks, retries, imports, and rich episode identity. Episode exports and watch-history imports read animap's weekly, validated AniDB, TVDB and TMDB movie mapping first, checked daily, with the daily AniBridge v3 dataset, then Anime-Lists and ARM, as fallbacks. TMDB TV and IMDb IDs map through AniBridge. Movie ratings sync both ways. AniList progress is monotonic and ambiguous mappings are rejected rather than guessed. An administrator page lists connected accounts, unmapped titles and recent problems.",
           "setup_markdown": "To connect a profile, open Settings \u2192 Watch Providers \u2192 AniList and select Connect. Silo shows a code and a button that opens the activation page; enter the code, approve access on AniList, and return to Silo. The connection completes automatically and shows your account. AniList tokens last about one year; when one expires, Silo asks you to reconnect. Administrators can check every connection on the AniList Sync page in the admin menu. For players that report a stop at zero, connect the optional AniList with Silo watched check provider instead, using an AniList access token, your Silo server URL, a Silo API key and the current Silo profile ID; see the README. Requires a Silo server from September 24, 2026 or later.",
           "homepage_url": "https://github.com/crowquillx/silo-anilist-sync",
           "source_url": "https://github.com/crowquillx/silo-anilist-sync",
@@ -234,19 +247,19 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-anilist-sync",
-      "bundle_url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.1/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.0/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.1/plugin-linux-amd64",
-          "checksum": "7b0009b052eba9c386de3d657db97db1009db3a42b3d75f5a0c9dbdaa896a460"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.0/plugin-linux-amd64",
+          "checksum": "a8a5072398535fb3eb1aa44179642d8c56e374dc1837fb044e83f478c9851a32"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.1/plugin-linux-arm64",
-          "checksum": "dfa74e6ce66b87d6a212bd6defbd2e2b8e27b1c3c6208ea6a092ecbd59f48593"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.0/plugin-linux-arm64",
+          "checksum": "1b4dbeb594a36af56cc3a6f95bc1e5858506abdf2e7402ee938d1d794778517e"
         },
         "darwin/arm64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.10.1/plugin-darwin-arm64",
-          "checksum": "4613ee0db1adcd9b56d2d08cff9311334d5ac595fcceeb62cd319ece301d7ab9"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.0/plugin-darwin-arm64",
+          "checksum": "6986e9eca40eeb7aa3a5b36279c245441f38c83672bc9c971de75ed05f4b1adf"
         }
       }
     },
