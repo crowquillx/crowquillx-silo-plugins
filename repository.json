@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "dev.crowquillx.anilist-sync",
-        "version": "0.11.0",
+        "version": "0.11.1",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -247,27 +247,27 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-anilist-sync",
-      "bundle_url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.0/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.1/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.0/plugin-linux-amd64",
-          "checksum": "a8a5072398535fb3eb1aa44179642d8c56e374dc1837fb044e83f478c9851a32"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.1/plugin-linux-amd64",
+          "checksum": "281db08c432be12fb9dcd64450139dfc6868ce6505eb6a5a06458f356ee7d4e4"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.0/plugin-linux-arm64",
-          "checksum": "1b4dbeb594a36af56cc3a6f95bc1e5858506abdf2e7402ee938d1d794778517e"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.1/plugin-linux-arm64",
+          "checksum": "79819e4c24bd685696e0e47131bc1868f8d1ff21eb4d00c94cb0474ff1607ddf"
         },
         "darwin/arm64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.0/plugin-darwin-arm64",
-          "checksum": "6986e9eca40eeb7aa3a5b36279c245441f38c83672bc9c971de75ed05f4b1adf"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.1/plugin-darwin-arm64",
+          "checksum": "4a1ce4bb08bf09b5613cc0154ce38b8238d28ab07973d029be02004d0e108489"
         }
       }
     },
     {
       "manifest": {
         "plugin_id": "dev.crowquillx.theme-songs",
-        "version": "0.4.0",
-        "checksum": "3064784ebd32ee3de93d2fdbb1b1f93711128cc0f4ab18b7deb0bfaa97ffb586",
+        "version": "0.4.1",
+        "checksum": "a413911c88f152f09438883d25700d149899c6ad949d7273cf2d76f8c464a86f",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -642,15 +642,15 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-theme-songs",
-      "bundle_url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.0/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.1/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.0/plugin-linux-amd64",
-          "checksum": "3064784ebd32ee3de93d2fdbb1b1f93711128cc0f4ab18b7deb0bfaa97ffb586"
+          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.1/plugin-linux-amd64",
+          "checksum": "a413911c88f152f09438883d25700d149899c6ad949d7273cf2d76f8c464a86f"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.0/plugin-linux-arm64",
-          "checksum": "0a97ed993c2c13f7f49b31e30014471dc8bddce8797d3cdb98b114d08059492a"
+          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.1/plugin-linux-arm64",
+          "checksum": "af3822bdcbcb00a53f6d1a0cbc4a2cf555a7b7bb52dd9da46cef1d51e5367330"
         }
       }
     },
