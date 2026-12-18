@@ -3,9 +3,11 @@ import unittest
 
 import json
 import tempfile
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
-from scripts.update_catalog import aggregate, load_sources, validate_entry
+from scripts.update_catalog import aggregate, fetch_json, load_sources, validate_entry
 
 
 class CatalogAggregationTests(unittest.TestCase):
@@ -147,6 +149,37 @@ class CatalogAggregationTests(unittest.TestCase):
     def test_rejects_duplicate_configured_plugin(self):
         with self.assertRaisesRegex(ValueError, "duplicate configured plugin ID"):
             aggregate([self.source, self.source], lambda _: {"plugins": [self.entry]})
+
+
+class FetchRetryTests(unittest.TestCase):
+    URL = "https://github.com/example/plugin-one/releases/latest/download/repository.json"
+
+    @staticmethod
+    def response(body):
+        handle = mock.MagicMock()
+        handle.__enter__.return_value.read.return_value = json.dumps(body).encode()
+        return handle
+
+    def test_retries_connection_failures(self):
+        failure = urllib.error.URLError(ConnectionRefusedError(111, "Connection refused"))
+        sleeps = []
+        with mock.patch("urllib.request.urlopen", side_effect=[failure, failure, self.response({"plugins": []})]):
+            self.assertEqual(fetch_json(self.URL, sleep=sleeps.append), {"plugins": []})
+        self.assertEqual(sleeps, [5, 10])
+
+    def test_gives_up_after_the_last_attempt(self):
+        failure = urllib.error.URLError("down")
+        with mock.patch("urllib.request.urlopen", side_effect=failure) as urlopen:
+            with self.assertRaises(urllib.error.URLError):
+                fetch_json(self.URL, attempts=3, sleep=lambda _: None)
+        self.assertEqual(urlopen.call_count, 3)
+
+    def test_does_not_retry_client_errors(self):
+        failure = urllib.error.HTTPError(self.URL, 404, "Not Found", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=failure) as urlopen:
+            with self.assertRaises(urllib.error.HTTPError):
+                fetch_json(self.URL, sleep=lambda _: None)
+        self.assertEqual(urlopen.call_count, 1)
 
 
 if __name__ == "__main__":

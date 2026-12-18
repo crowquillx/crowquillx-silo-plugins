@@ -5,6 +5,8 @@ import copy
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any, Callable
@@ -17,10 +19,22 @@ SHA256 = re.compile(r"^[0-9a-f]{64}$")
 VERSION = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(?:[.-][0-9A-Za-z.-]+)?$")
 
 
-def fetch_json(url: str) -> dict[str, Any]:
+def fetch_json(url: str, attempts: int = 4, sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
     request = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "crowquillx-silo-plugins"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            # Client errors other than rate limiting will not fix themselves.
+            if error.code < 500 and error.code != 429 or attempt == attempts - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            # Runners occasionally lose their connection to GitHub briefly.
+            if attempt == attempts - 1:
+                raise
+        sleep(5 * 2**attempt)
+    raise AssertionError("unreachable")
 
 
 def load_sources(path: Path) -> list[dict[str, str]]:

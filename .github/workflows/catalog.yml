@@ -47,4 +47,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add repository.json
           git commit -m "catalog: refresh plugin index"
-          git push
+          # Runners sometimes briefly fail to connect to github.com.
+          for delay in 10 20 0; do
+            git push && exit 0
+            sleep "$delay"
+          done
+          exit 1
