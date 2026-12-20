@@ -657,7 +657,7 @@
     {
       "manifest": {
         "plugin_id": "silo.shokoanime",
-        "version": "0.9.1",
+        "version": "0.9.2",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -769,7 +769,7 @@
                     {
                       "key": "api_key",
                       "label": "Silo API key",
-                      "description": "An API key for the Silo account that owns this profile. To mark your Silo plays in Shoko it must be an administrator's account, since Silo hides file names from others. Stored with this connection.",
+                      "description": "An account key (not a profile key) of the Silo account that owns this profile, with no scope limits. To mark your Silo plays in Shoko it must be an administrator's account, since Silo hides file names from others and from profile keys. Stored with this connection.",
                       "control": 3,
                       "required": true,
                       "secret": true
@@ -1026,7 +1026,7 @@
           "display_name": "ShokoAnime VFS",
           "summary": "Builds a Shoko-backed virtual filesystem for Silo libraries.",
           "description_markdown": "Works with Shoko Server 5.x and 6.x, stable or daily. Reads Shoko Server API v3, reconciles deterministic plugin-owned leaf symlinks, and publishes successful VFS changes for targeted Silo scans. It listens to Shoko's events, so new, moved and deleted files reach the VFS within seconds, and can ask Silo to refresh a show when its metadata or artwork changes in Shoko. It also provides a TheIntroDB marker provider that looks Shoko episodes up where animap places their AniDB episode on TheTVDB, or else by their linked TMDB episode, so online intro and credits markers match the episode instead of its place in the Shoko group. animap's mapping (ODbL 1.0) is downloaded from GitHub once a day. It deliberately does not expose remote streams. It changes Shoko data only for profiles that connect the Shoko watch provider, which marks an episode watched in Shoko when the profile finishes playing it, and can export the profile's Silo watch history to Shoko. That provider can also import Shoko's watched episodes into Silo, which is off until a profile turns it on.",
-          "setup_markdown": "Configure a Shoko Server URL, API key, a Silo-visible output root, and managed-folder path mappings, then use the connection test: it checks the URL, the API key, and every mapped folder. The plugin and Silo must share the same filesystem namespace. Run the Reconcile Shoko VFS task to build the library: a crawl that outlasts the task keeps running in the background, and the task output reports its progress. Enable the Shoko VFS autoscan source and set Silo's default autoscan poll interval to 30 to 60 seconds, which also bounds this source, so Silo scans changed paths soon after Shoko changes; the reconcile task then only repairs what they missed, and runs every day at 03:47 unless you change its schedule. To have Silo refresh shows whose metadata or artwork changes in Shoko, set the Silo server URL and a Silo administrator's API key for refreshes. To mark finished episodes watched in Shoko, each profile connects the Shoko watch provider with its own Shoko API key (Shoko Web UI: Settings > API Keys) and a Silo API key for the same profile.",
+          "setup_markdown": "Configure a Shoko Server URL, API key, a Silo-visible output root, and managed-folder path mappings, then use the connection test: it checks the URL, the API key, and every mapped folder. After changing a setting, type the API keys again before testing: Silo reuses saved keys in a test only while the other settings are as saved. The plugin and Silo must share the same filesystem namespace. Run the Reconcile Shoko VFS task to build the library: a crawl that outlasts the task keeps running in the background, and the task output reports its progress. Enable the Shoko VFS autoscan source and set Silo's default autoscan poll interval to 30 to 60 seconds, which also bounds this source, so Silo scans changed paths soon after Shoko changes; the reconcile task then only repairs what they missed, and runs every day at 03:47 unless you change its schedule. To have Silo refresh shows whose metadata or artwork changes in Shoko, set the Silo server URL and a Silo administrator's API key for refreshes. To mark finished episodes watched in Shoko, each profile connects the Shoko watch provider with its own Shoko API key (Shoko Web UI: Settings > API Keys) and a Silo account key, not a profile key, of the account that owns the profile.",
           "homepage_url": "https://github.com/crowquillx/silo-shoko-plugin",
           "source_url": "https://github.com/crowquillx/silo-shoko-plugin",
           "support_url": "https://github.com/crowquillx/silo-shoko-plugin/issues",
@@ -1037,19 +1037,19 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-shoko-plugin",
-      "bundle_url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.9.1/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.9.2/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.9.1/plugin-linux-amd64",
-          "checksum": "a4ab98f3077f4208f53d889f23db432c78f01b2b3628a42812b997657106bef7"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.9.2/plugin-linux-amd64",
+          "checksum": "22dc7744682543a9c8e50c30fb285fc59a2f8d7f163666fca2ba0ec8940c2d86"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.9.1/plugin-linux-arm64",
-          "checksum": "de9be68b8fd629df4864e66dbaf9fc09e984eebd5638c8843cb475ea2218e871"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.9.2/plugin-linux-arm64",
+          "checksum": "ac1f5c761a244d4793609613f7f0884cf1bbc16b09e567edc5de923c45092320"
         },
         "darwin/arm64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.9.1/plugin-darwin-arm64",
-          "checksum": "968f209c32c4aa949547859305d351a2eaf794de34d0d8ae677c374a7ff08fb4"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.9.2/plugin-darwin-arm64",
+          "checksum": "37f2d904c05f3ee790bfe816ab615ca82d9e683429fd39d8e1ab70f3b0bdd20e"
         }
       }
     }
