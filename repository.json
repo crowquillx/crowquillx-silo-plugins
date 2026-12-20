@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "dev.crowquillx.anilist-sync",
-        "version": "0.11.1",
+        "version": "0.11.2",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -236,7 +236,7 @@
           "display_name": "AniList Sync",
           "summary": "Syncs anime watch progress and movie ratings with AniList through Silo's watch-provider pipeline.",
           "description_markdown": "Uses Silo's host-owned watch-sync pipeline for encrypted per-profile credentials, durable playback completion delivery, optional manual watched marks, retries, imports, and rich episode identity. Episode exports and watch-history imports read animap's weekly, validated AniDB, TVDB and TMDB movie mapping first, checked daily, with the daily AniBridge v3 dataset, then Anime-Lists and ARM, as fallbacks. TMDB TV and IMDb IDs map through AniBridge. Movie ratings sync both ways. AniList progress is monotonic and ambiguous mappings are rejected rather than guessed. An administrator page lists connected accounts, unmapped titles and recent problems.",
-          "setup_markdown": "To connect a profile, open Settings \u2192 Watch Providers \u2192 AniList and select Connect. Silo shows a code and a button that opens the activation page; enter the code, approve access on AniList, and return to Silo. The connection completes automatically and shows your account. AniList tokens last about one year; when one expires, Silo asks you to reconnect. Administrators can check every connection on the AniList Sync page in the admin menu. For players that report a stop at zero, connect the optional AniList with Silo watched check provider instead, using an AniList access token, your Silo server URL, a Silo API key and the current Silo profile ID; see the README. Requires a Silo server from September 24, 2026 or later.",
+          "setup_markdown": "To connect a profile, open Settings \u2192 Watch Providers \u2192 AniList and select Connect. Silo shows a code and a button that opens the activation page; enter the code, approve access on AniList, and return to Silo. The connection completes automatically and shows your account. AniList tokens last about one year; when one expires, Silo asks you to reconnect. Administrators can check every connection on the AniList Sync page in the admin menu. For players that report a stop at zero, connect the optional AniList with Silo watched check provider instead, using an AniList access token, your Silo server URL, a Silo API key and the current Silo profile ID; see the README. Requires a Silo server from September 24, 2026 or later; mapping Shoko VFS episodes on the Silo watched check connection needs one from November 6, 2026 or later.",
           "homepage_url": "https://github.com/crowquillx/silo-anilist-sync",
           "source_url": "https://github.com/crowquillx/silo-anilist-sync",
           "support_url": "https://github.com/crowquillx/silo-anilist-sync/issues",
@@ -247,19 +247,19 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-anilist-sync",
-      "bundle_url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.1/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.2/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.1/plugin-linux-amd64",
-          "checksum": "281db08c432be12fb9dcd64450139dfc6868ce6505eb6a5a06458f356ee7d4e4"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.2/plugin-linux-amd64",
+          "checksum": "b7a0668e058347624f31ccb234ccfd3ac175c1611ccdb49003b1d43d28db8d23"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.1/plugin-linux-arm64",
-          "checksum": "79819e4c24bd685696e0e47131bc1868f8d1ff21eb4d00c94cb0474ff1607ddf"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.2/plugin-linux-arm64",
+          "checksum": "ca6669e68830de97cd0c8e45403e634a812ac7c1007aa72d3a7ef7925ba1f47d"
         },
         "darwin/arm64": {
-          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.1/plugin-darwin-arm64",
-          "checksum": "4a1ce4bb08bf09b5613cc0154ce38b8238d28ab07973d029be02004d0e108489"
+          "url": "https://github.com/crowquillx/silo-anilist-sync/releases/download/v0.11.2/plugin-darwin-arm64",
+          "checksum": "e0093ac7c338c370eb5548f7ac398c94632341edf617b49042333fc761e25230"
         }
       }
     },
