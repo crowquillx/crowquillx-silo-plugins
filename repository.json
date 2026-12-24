@@ -266,8 +266,8 @@
     {
       "manifest": {
         "plugin_id": "dev.crowquillx.theme-songs",
-        "version": "0.4.2",
-        "checksum": "a9bc7ce5c4bb7e12a86240597fd819ca5ce81f38e38361800a44b0fd032c7278",
+        "version": "0.4.3",
+        "checksum": "6f848404f41796f584707fb6b28e90512d9395cbf79f222b08bae841067ad0db",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -327,7 +327,7 @@
             "key": "settings",
             "title": "Theme Songs settings",
             "description": "Only the API key is required.",
-            "json_schema": "{\"type\":\"object\",\"properties\":{\"api_key\":{\"type\":\"string\",\"minLength\":1},\"library_ids\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"string\"}]},\"skip_library_ids\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"string\"}]},\"dry_run\":{\"type\":\"boolean\",\"default\":false},\"anime_themes\":{\"type\":\"boolean\",\"default\":true},\"anime_openings\":{\"type\":\"boolean\",\"default\":true},\"anime_endings\":{\"type\":\"boolean\",\"default\":true},\"anime_spoilers\":{\"type\":\"boolean\",\"default\":false},\"anime_nsfw\":{\"type\":\"boolean\",\"default\":false},\"assisted_search\":{\"type\":\"boolean\",\"default\":false},\"theme_loudness\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"number\"}],\"default\":\"-16\"},\"redownload_mismatched\":{\"type\":\"boolean\",\"default\":false},\"anime_library_ids\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"string\"}]},\"exclude_items\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"string\"}]},\"max_downloads\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":10000,\"default\":0},\"manage_tools\":{\"type\":\"boolean\",\"default\":true},\"base_url\":{\"type\":\"string\"},\"profile_id\":{\"type\":\"string\"},\"state_dir\":{\"type\":\"string\"},\"ffprobe\":{\"type\":\"string\"},\"destinations\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"allowed_roots\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1},\"path_mappings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"server\":{\"type\":\"string\"},\"local\":{\"type\":\"string\"}},\"required\":[\"server\",\"local\"],\"additionalProperties\":false}},\"single_season_flat_fallback\":{\"type\":\"boolean\",\"default\":false},\"destination_overrides\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}},\"additionalProperties\":false},{\"type\":\"string\"}]},\"provider\":{\"anyOf\":[{\"type\":\"object\"},{\"type\":\"string\"}]},\"anime_provider\":{\"anyOf\":[{\"type\":\"object\"},{\"type\":\"string\"}]},\"preview_only\":{\"type\":\"boolean\"},\"manual_refresh\":{\"type\":\"boolean\"},\"source_generation\":{\"type\":\"string\"}},\"required\":[\"api_key\"],\"additionalProperties\":false}",
+            "json_schema": "{\"type\":\"object\",\"properties\":{\"api_key\":{\"type\":\"string\",\"minLength\":1},\"library_ids\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"string\"}]},\"skip_library_ids\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"string\"}]},\"dry_run\":{\"type\":\"boolean\",\"default\":false},\"anime_themes\":{\"type\":\"boolean\",\"default\":true},\"anime_openings\":{\"type\":\"boolean\",\"default\":true},\"anime_endings\":{\"type\":\"boolean\",\"default\":true},\"anime_spoilers\":{\"type\":\"boolean\",\"default\":false},\"anime_nsfw\":{\"type\":\"boolean\",\"default\":false},\"assisted_search\":{\"type\":\"boolean\",\"default\":false},\"theme_loudness\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"number\"}],\"default\":\"-16\"},\"redownload_mismatched\":{\"type\":\"boolean\",\"default\":false},\"anime_library_ids\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"string\"}]},\"exclude_items\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"string\"}]},\"max_downloads\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":10000,\"default\":0},\"request_timeout_seconds\":{\"type\":\"integer\",\"minimum\":10,\"maximum\":300,\"default\":30},\"manage_tools\":{\"type\":\"boolean\",\"default\":true},\"base_url\":{\"type\":\"string\"},\"profile_id\":{\"type\":\"string\"},\"state_dir\":{\"type\":\"string\"},\"ffprobe\":{\"type\":\"string\"},\"destinations\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"allowed_roots\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1},\"path_mappings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"server\":{\"type\":\"string\"},\"local\":{\"type\":\"string\"}},\"required\":[\"server\",\"local\"],\"additionalProperties\":false}},\"single_season_flat_fallback\":{\"type\":\"boolean\",\"default\":false},\"destination_overrides\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}},\"additionalProperties\":false},{\"type\":\"string\"}]},\"provider\":{\"anyOf\":[{\"type\":\"object\"},{\"type\":\"string\"}]},\"anime_provider\":{\"anyOf\":[{\"type\":\"object\"},{\"type\":\"string\"}]},\"preview_only\":{\"type\":\"boolean\"},\"manual_refresh\":{\"type\":\"boolean\"},\"source_generation\":{\"type\":\"string\"}},\"required\":[\"api_key\"],\"additionalProperties\":false}",
             "required": true,
             "admin_form": {
               "fields": [
@@ -502,6 +502,19 @@
                   }
                 },
                 {
+                  "key": "request_timeout_seconds",
+                  "label": "Silo API timeout (seconds)",
+                  "description": "How long Theme Songs waits for each answer from Silo's API. Raise it when runs report items that could not be read in time.",
+                  "control": 4,
+                  "default_value": 30,
+                  "validation": {
+                    "has_min": true,
+                    "min": 10,
+                    "has_max": true,
+                    "max": 300
+                  }
+                },
+                {
                   "key": "manage_tools",
                   "label": "Install yt-dlp and Deno",
                   "description": "The first theme that comes from YouTube installs them in the plugin's state directory, which uses about 190 MB. Turn off to use your own from PATH.",
@@ -594,6 +607,7 @@
                     "anime_library_ids",
                     "exclude_items",
                     "max_downloads",
+                    "request_timeout_seconds",
                     "manage_tools",
                     "base_url",
                     "profile_id",
@@ -642,15 +656,15 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-theme-songs",
-      "bundle_url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.2/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.3/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.2/plugin-linux-amd64",
-          "checksum": "a9bc7ce5c4bb7e12a86240597fd819ca5ce81f38e38361800a44b0fd032c7278"
+          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.3/plugin-linux-amd64",
+          "checksum": "6f848404f41796f584707fb6b28e90512d9395cbf79f222b08bae841067ad0db"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.2/plugin-linux-arm64",
-          "checksum": "0c01106b274db43c4001f686467f1b1c6c4d18adbbe568266cd5cfdb176e5748"
+          "url": "https://github.com/crowquillx/silo-theme-songs/releases/download/v0.4.3/plugin-linux-arm64",
+          "checksum": "818d2ab95fb6b16be41ecb33fb407e4160487665efc80b9df63c84fd8cb25ec4"
         }
       }
     },
