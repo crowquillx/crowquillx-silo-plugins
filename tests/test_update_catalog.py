@@ -1,13 +1,14 @@
 import copy
 import unittest
 
+import http.client
 import json
 import tempfile
 import urllib.error
 from pathlib import Path
 from unittest import mock
 
-from scripts.update_catalog import aggregate, fetch_json, load_sources, validate_entry
+from scripts.update_catalog import aggregate, fetch_json, load_sources, main, validate_entry
 
 
 class CatalogAggregationTests(unittest.TestCase):
@@ -166,6 +167,23 @@ class FetchRetryTests(unittest.TestCase):
         with mock.patch("urllib.request.urlopen", side_effect=[failure, failure, self.response({"plugins": []})]):
             self.assertEqual(fetch_json(self.URL, sleep=sleeps.append), {"plugins": []})
         self.assertEqual(sleeps, [5, 10])
+
+    def test_retries_truncated_responses(self):
+        truncated = mock.MagicMock()
+        truncated.__enter__.return_value.read.side_effect = http.client.IncompleteRead(b"{", 10)
+        sleeps = []
+        with mock.patch("urllib.request.urlopen", side_effect=[truncated, self.response({"plugins": []})]):
+            self.assertEqual(fetch_json(self.URL, sleep=sleeps.append), {"plugins": []})
+        self.assertEqual(sleeps, [5])
+
+    def test_reports_a_persistently_truncated_response(self):
+        failure = http.client.IncompleteRead(b"{", 10)
+        with (
+            mock.patch("sys.argv", ["update_catalog.py"]),
+            mock.patch("scripts.update_catalog.render_catalog", side_effect=failure),
+            mock.patch("sys.stderr"),
+        ):
+            self.assertEqual(main(), 1)
 
     def test_gives_up_after_the_last_attempt(self):
         failure = urllib.error.URLError("down")
