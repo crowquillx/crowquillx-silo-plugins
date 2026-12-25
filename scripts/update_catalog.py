@@ -2,6 +2,7 @@
 
 import argparse
 import copy
+import http.client
 import json
 import re
 import sys
@@ -29,7 +30,7 @@ def fetch_json(url: str, attempts: int = 4, sleep: Callable[[float], None] = tim
             # Client errors other than rate limiting will not fix themselves.
             if error.code < 500 and error.code != 429 or attempt == attempts - 1:
                 raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
             # Runners occasionally lose their connection to GitHub briefly.
             if attempt == attempts - 1:
                 raise
@@ -175,7 +176,7 @@ def main() -> int:
                 return 1
         else:
             args.output.write_text(rendered)
-    except (OSError, ValueError, json.JSONDecodeError) as error:
+    except (OSError, ValueError, json.JSONDecodeError, http.client.HTTPException) as error:
         print(error, file=sys.stderr)
         return 1
     return 0
