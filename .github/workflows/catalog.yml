@@ -45,11 +45,17 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repository.json
-          git commit -m "catalog: refresh plugin index"
-          # Runners sometimes briefly fail to connect to github.com.
-          for delay in 10 20 0; do
-            git push && exit 0
+          # Runners sometimes briefly fail to connect to github.com, and the
+          # branch may have moved, so each attempt rebuilds on its current tip.
+          for delay in 0 10 20; do
             sleep "$delay"
+            git fetch origin "$GITHUB_REF" || continue
+            git reset --hard FETCH_HEAD
+            python scripts/update_catalog.py
+            if git diff --quiet -- repository.json; then
+              exit 0
+            fi
+            git commit -m "catalog: refresh plugin index" -- repository.json
+            git push && exit 0
           done
           exit 1
