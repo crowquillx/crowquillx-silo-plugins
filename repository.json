@@ -671,7 +671,7 @@
     {
       "manifest": {
         "plugin_id": "silo.shokoanime",
-        "version": "0.10.0",
+        "version": "0.10.1",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -1051,19 +1051,19 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-shoko-plugin",
-      "bundle_url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.0/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.1/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.0/plugin-linux-amd64",
-          "checksum": "dca4ab7408cc048c69daee8454f8ffec9c5f6a31ff84b5d8aa423bf226ddbf39"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.1/plugin-linux-amd64",
+          "checksum": "59ece8175c7daf5948d40a91dccabf096aa491c065ab72f8d4269d9729247958"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.0/plugin-linux-arm64",
-          "checksum": "477cee66a3e0b6afa5953bbbe8f5614bfa4cba852abfe49eb5659133d2f3f860"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.1/plugin-linux-arm64",
+          "checksum": "fe7f35961323f800b0b21a4b7651ad0efe5dd7610c80d8d856329dbb4f5a90ad"
         },
         "darwin/arm64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.0/plugin-darwin-arm64",
-          "checksum": "c3ba72dc968c36049fef1841328eaf3d6e12f62779e59974c0a5ae8af409980f"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.1/plugin-darwin-arm64",
+          "checksum": "9a1d08702037539e3004ab75969c649a911eef410c11382cf8455a31aa042872"
         }
       }
     }
