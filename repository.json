@@ -671,7 +671,7 @@
     {
       "manifest": {
         "plugin_id": "silo.shokoanime",
-        "version": "0.10.1",
+        "version": "0.11.0",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -753,7 +753,7 @@
             "type": "marker_provider.v1",
             "id": "theintrodb",
             "display_name": "TheIntroDB (Shoko numbering)",
-            "description": "Fetches intro, credits, recap and preview markers from TheIntroDB. A Shoko VFS episode is looked up where animap places its AniDB episode on TheTVDB, or, when animap cannot say, by the TMDB episode Shoko links it to, in that TMDB show's own season and episode numbering, instead of by its place in the Shoko group. Other episodes are looked up as Silo numbers them when that numbering is TVDB's or TMDB's, and movies by their IDs. It never submits markers.",
+            "description": "Fetches intro, credits, recap and preview markers from TheIntroDB. A Shoko VFS episode is looked up where animap places its AniDB episode on TheTVDB, by its AniDB ID when animap does not know it, or else by the TMDB episode Shoko links it to, in that TMDB show's own season and episode numbering, instead of by its place in the Shoko group. Other episodes are looked up as Silo numbers them when that numbering is TVDB's or TMDB's, and movies by their IDs. It never submits markers.",
             "metadata": {
               "default_fetch_priority": 10,
               "supports_contribution": false
@@ -1028,7 +1028,7 @@
                 {
                   "key": "animap",
                   "label": "Use animap episode mappings",
-                  "description": "Look a Shoko episode's markers up where animap (github.com/cplieger/animap, ODbL 1.0) places its AniDB episode on TheTVDB, before Shoko's TMDB link. The plugin downloads animap's mapping, about 11 MB, from GitHub when it starts and checks for a new release once a day, keeping a copy in the VFS output root.",
+                  "description": "Look a Shoko episode's markers up where animap (github.com/cplieger/animap, ODbL 1.0) places its AniDB episode on TheTVDB, before Shoko's TMDB link. The plugin downloads animap's mapping, about 11 MB, from GitHub when it starts and checks for a new release once a day, keeping a copy in the VFS output root. When this is off, regular episodes and films are looked up by their AniDB ID, and specials by Shoko's TMDB link.",
                   "control": 5,
                   "default_value": true
                 }
@@ -1051,19 +1051,19 @@
         }
       },
       "repo_url": "https://github.com/crowquillx/silo-shoko-plugin",
-      "bundle_url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.1/plugin.sigstore.json",
+      "bundle_url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.11.0/plugin.sigstore.json",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.1/plugin-linux-amd64",
-          "checksum": "59ece8175c7daf5948d40a91dccabf096aa491c065ab72f8d4269d9729247958"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.11.0/plugin-linux-amd64",
+          "checksum": "a5a39eaa545f9557016ae6fa9e011375007c7f5a3c854fbebc059bbed8fe5f07"
         },
         "linux/arm64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.1/plugin-linux-arm64",
-          "checksum": "fe7f35961323f800b0b21a4b7651ad0efe5dd7610c80d8d856329dbb4f5a90ad"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.11.0/plugin-linux-arm64",
+          "checksum": "ae251681bad2ff8450eea35c3eb19e2af7c5e1557cdc58d2bbd769b2b697d5d5"
         },
         "darwin/arm64": {
-          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.10.1/plugin-darwin-arm64",
-          "checksum": "9a1d08702037539e3004ab75969c649a911eef410c11382cf8455a31aa042872"
+          "url": "https://github.com/crowquillx/silo-shoko-plugin/releases/download/v0.11.0/plugin-darwin-arm64",
+          "checksum": "8a139614703b99598e922638d1bd53b19b39da92768ada1791993519110c5b10"
         }
       }
     }
